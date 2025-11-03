@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Hello React - Practice</title>
+
+  <!-- React CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // TODO 1: Welcome 컴포넌트 만들기
+    // "PhishCheck 프로젝트에 오신 것을 환영합니다!" 를 h1 태그로 반환하세요
+    function Welcome() {
+      return ___; // TODO: JSX 작성
+    }
+
+    // TODO 2: ProjectInfo 컴포넌트 만들기
+    // 프로젝트 정보를 표시하는 컴포넌트
+    function ProjectInfo() {
+      const projectName = "PhishCheck";
+      const members = 4;
+
+      return (
+        <div className="card">
+          {/* TODO: 프로젝트 이름을 h2로 표시 */}
+          <h2>프로젝트: {___}</h2>
+
+          {/* TODO: 팀원 수를 p 태그로 표시 */}
+          <p>팀원 수: {___}명</p>
+
+          {/* TODO: 현재 단계 표시 */}
+          <p>학습 단계: ___</p>
+        </div>
+      );
+    }
+
+    // TODO 3: TaskList 컴포넌트 만들기
+    // 할 일 목록을 리스트로 표시
+    function TaskList() {
+      const tasks = ["React 학습", "Flask 학습", "프로젝트 통합"];
+
+      return (
+        <div className="card">
+          <h3>학습 계획</h3>
+          <ul>
+            {/* TODO: map()을 사용하여 tasks를 li로 렌더링 */}
+            {tasks.___((___, index) => (
+              <li key={___}>{___}</li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    // 메인 App 컴포넌트
+    function App() {
+      return (
+        <div>
+          {/* TODO: Welcome 컴포넌트 렌더링 */}
+          <___ />
+
+          {/* TODO: ProjectInfo 컴포넌트 렌더링 */}
+          <___ />
+
+          {/* TODO: TaskList 컴포넌트 렌더링 */}
+          <___ />
+        </div>
+      );
+    }
+
+    // React 렌더링
+    const root = ReactDOM.createRoot(document.getElementById('___')); // TODO: 'root'
+    root.render(<___ />); // TODO: App 컴포넌트
+  </script>
+</body>
+</html>

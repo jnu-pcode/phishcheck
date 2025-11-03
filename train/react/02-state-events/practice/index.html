@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. State & Events - Practice</title>
+
+  <!-- React CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    button {
+      background-color: #61dafb;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .count {
+      font-size: 48px;
+      font-weight: bold;
+      color: #61dafb;
+      text-align: center;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>02. State & Events - 실습</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // TODO 1: 좋아요 버튼 만들기
+    function LikeButton() {
+      // TODO: likes 상태 만들기 (초기값 0)
+      const [likes, setLikes] = useState(___);
+
+      return (
+        <div className="card">
+          <h2>1️⃣ 좋아요 버튼</h2>
+          <div className="count">{___}</div>
+          {/* TODO: 버튼 클릭 시 likes를 1 증가시키기 */}
+          <button onClick={() => ___}>
+            👍 좋아요
+          </button>
+        </div>
+      );
+    }
+
+    // TODO 2: 이메일 입력 폼
+    function EmailForm() {
+      // TODO: email 상태 만들기 (초기값 빈 문자열)
+      const [email, setEmail] = useState(___);
+
+      return (
+        <div className="card">
+          <h2>2️⃣ 이메일 입력</h2>
+          {/* TODO: input의 value를 email 상태와 연결 */}
+          {/* TODO: onChange에서 setEmail 호출 */}
+          <input
+            type="email"
+            placeholder="이메일을 입력하세요"
+            value={___}
+            onChange={(e) => ___(e.target.value)}
+          />
+          <p>입력한 이메일: <strong>{___}</strong></p>
+
+          {/* TODO: 이메일에 '@'가 포함되어 있으면 "유효한 형식" 표시 */}
+          {email.includes(___) ? (
+            <p style={{color: 'green'}}>✅ 유효한 형식</p>
+          ) : (
+            <p style={{color: 'red'}}>❌ @를 포함해주세요</p>
+          )}
+        </div>
+      );
+    }
+
+    // TODO 3: 피싱 키워드 검사기
+    function PhishingChecker() {
+      const [text, setText] = useState('');
+      const suspiciousWords = ['긁급', '즉시', '클릭'];
+
+      // TODO: text에 suspiciousWords가 포함되어 있는지 체크
+      const isSuspicious = suspiciousWords.some(word => ___.includes(___));
+
+      return (
+        <div className="card">
+          <h2>3️⃣ 피싱 키워드 검사</h2>
+          {/* TODO: textarea의 value와 onChange 연결 */}
+          <textarea
+            placeholder="검사할 메시지를 입력하세요"
+            rows="4"
+            value={___}
+            onChange={(e) => ___(e.target.value)}
+          />
+
+          {/* TODO: isSuspicious가 true이면 경고, false이면 안전 표시 */}
+          {___ ? (
+            <div style={{backgroundColor: '#ffe0e0', padding: '10px', borderRadius: '5px'}}>
+              ⚠️ 의심스러운 키워드가 발견되었습니다!
+            </div>
+          ) : (
+            <div style={{backgroundColor: '#e0ffe0', padding: '10px', borderRadius: '5px'}}>
+              ✅ 안전한 메시지입니다.
+            </div>
+          )}
+
+          <p>글자 수: {___}</p>
+          <button onClick={() => setText('')}>지우기</button>
+        </div>
+      );
+    }
+
+    // 메인 App 컴포넌트
+    function App() {
+      return (
+        <div>
+          <LikeButton />
+          <EmailForm />
+          <PhishingChecker />
+        </div>
+      );
+    }
+
+    // React 렌더링
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

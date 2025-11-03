@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>06. Result Display</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial; max-width: 800px; margin: 50px auto; padding: 20px; }
+    .result { border: 2px solid #ddd; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .score { font-size: 48px; font-weight: bold; text-align: center; margin: 20px 0; }
+    .badge { padding: 10px 20px; border-radius: 5px; color: white; display: inline-block; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>06. Result Display</h1>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function RiskBadge({ level }) {
+      const colors = { '낮음': '#4CAF50', '주의': '#FF9800', '위험': '#f44336' };
+      return <span className="badge" style={{backgroundColor: colors[level]}}>{level}</span>;
+    }
+
+    function ResultDisplay() {
+      const result = {
+        score: 75,
+        riskLevel: '위험',
+        matched_rules: [
+          { rule_id: 'SHORT_URL', message: '단축 URL 사용', weight: 15 },
+          { rule_id: 'URGENT', message: '긴급 키워드', weight: 12 }
+        ]
+      };
+
+      return (
+        <div className="result">
+          <h2>검사 결과</h2>
+          <div className="score" style={{color: '#f44336'}}>{result.score}</div>
+          <p style={{textAlign: 'center'}}>위험도: <RiskBadge level={result.riskLevel} /></p>
+          <h3>감지된 규칙:</h3>
+          {result.matched_rules.map(rule => (
+            <div key={rule.rule_id} style={{padding: '10px', backgroundColor: '#f9f9f9', margin: '5px 0', borderRadius: '5px'}}>
+              <strong>{rule.message}</strong> (+{rule.weight}점)
+            </div>
+          ))}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<ResultDisplay />);
+  </script>
+</body>
+</html>

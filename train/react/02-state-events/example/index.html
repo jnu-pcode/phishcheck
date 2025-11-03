@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02. State & Events - Example</title>
+
+  <!-- React CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    button {
+      background-color: #61dafb;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #4fa8c5;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    .count {
+      font-size: 48px;
+      font-weight: bold;
+      color: #61dafb;
+      text-align: center;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>02. State & Events - 다양한 예제</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ============================================
+    // 1. 카운터 (가장 기본적인 useState 예제)
+    // ============================================
+    function Counter() {
+      const [count, setCount] = useState(0);
+
+      return (
+        <div className="card">
+          <h2>1️⃣ 카운터</h2>
+          <div className="count">{count}</div>
+          <button onClick={() => setCount(count + 1)}>증가 (+1)</button>
+          <button onClick={() => setCount(count - 1)}>감소 (-1)</button>
+          <button onClick={() => setCount(0)}>리셋</button>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 2. 입력 필드 (텍스트 상태 관리)
+    // ============================================
+    function TextInput() {
+      const [text, setText] = useState('');
+
+      return (
+        <div className="card">
+          <h2>2️⃣ 텍스트 입력</h2>
+          <input
+            type="text"
+            placeholder="이름을 입력하세요"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
+          <p>입력한 내용: <strong>{text}</strong></p>
+          <p>글자 수: {text.length}</p>
+          <button onClick={() => setText('')}>지우기</button>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 3. 토글 버튼 (Boolean 상태)
+    // ============================================
+    function ToggleButton() {
+      const [isOn, setIsOn] = useState(false);
+
+      return (
+        <div className="card">
+          <h2>3️⃣ 토글 버튼</h2>
+          <p>상태: <strong>{isOn ? '🟢 ON' : '🔴 OFF'}</strong></p>
+          <button onClick={() => setIsOn(!isOn)}>
+            {isOn ? 'OFF로 전환' : 'ON으로 전환'}
+          </button>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 4. 여러 개의 상태 관리
+    // ============================================
+    function MultipleStates() {
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [remember, setRemember] = useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault(); // 페이지 새로고침 방지
+        alert(`이메일: ${email}\n자동 로그인: ${remember ? 'ON' : 'OFF'}`);
+      };
+
+      return (
+        <div className="card">
+          <h2>4️⃣ 로그인 폼 (여러 상태)</h2>
+          <form onSubmit={handleSubmit}>
+            <input
+              type="email"
+              placeholder="이메일"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+            <input
+              type="password"
+              placeholder="비밀번호"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <label>
+              <input
+                type="checkbox"
+                checked={remember}
+                onChange={(e) => setRemember(e.target.checked)}
+              />
+              자동 로그인
+            </label>
+            <br />
+            <button type="submit">로그인</button>
+          </form>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 5. 리스트 추가/삭제 (배열 상태)
+    // ============================================
+    function TodoList() {
+      const [todos, setTodos] = useState(['React 학습', 'Flask 학습']);
+      const [input, setInput] = useState('');
+
+      const addTodo = () => {
+        if (input.trim()) {
+          setTodos([...todos, input]); // 배열 끝에 추가
+          setInput(''); // 입력 필드 초기화
+        }
+      };
+
+      const deleteTodo = (index) => {
+        setTodos(todos.filter((_, i) => i !== index));
+      };
+
+      return (
+        <div className="card">
+          <h2>5️⃣ 할 일 목록 (배열 상태)</h2>
+          <div style={{display: 'flex', gap: '10px'}}>
+            <input
+              type="text"
+              placeholder="할 일 입력"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyPress={(e) => e.key === 'Enter' && addTodo()}
+            />
+            <button onClick={addTodo}>추가</button>
+          </div>
+          <ul>
+            {todos.map((todo, index) => (
+              <li key={index}>
+                {todo}
+                <button
+                  onClick={() => deleteTodo(index)}
+                  style={{marginLeft: '10px', fontSize: '12px', padding: '5px 10px'}}
+                >
+                  삭제
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p>총 {todos.length}개의 할 일</p>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 6. 이전 상태 기반 업데이트
+    // ============================================
+    function AdvancedCounter() {
+      const [count, setCount] = useState(0);
+
+      // 이전 상태를 기반으로 업데이트 (함수형 업데이트)
+      const increment = () => {
+        setCount(prevCount => prevCount + 1);
+      };
+
+      const incrementBy = (amount) => {
+        setCount(prevCount => prevCount + amount);
+      };
+
+      return (
+        <div className="card">
+          <h2>6️⃣ 고급 카운터</h2>
+          <div className="count">{count}</div>
+          <button onClick={increment}>+1</button>
+          <button onClick={() => incrementBy(5)}>+5</button>
+          <button onClick={() => incrementBy(10)}>+10</button>
+          <button onClick={() => setCount(0)}>리셋</button>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 메인 App 컴포넌트
+    // ============================================
+    function App() {
+      return (
+        <div>
+          <Counter />
+          <TextInput />
+          <ToggleButton />
+          <MultipleStates />
+          <TodoList />
+          <AdvancedCounter />
+
+          <div className="card" style={{backgroundColor: '#f0f0f0'}}>
+            <h3>💡 학습 포인트</h3>
+            <ul>
+              <li><code>useState(초기값)</code>로 상태 생성</li>
+              <li>상태는 <code>set함수</code>로만 변경</li>
+              <li>상태가 바뀌면 컴포넌트 자동 재렌더링</li>
+              <li>이벤트 핸들러에서 <code>e.target.value</code> 사용</li>
+              <li>배열 상태는 스프레드 연산자로 복사 후 변경</li>
+            </ul>
+          </div>
+        </div>
+      );
+    }
+
+    // React 렌더링
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

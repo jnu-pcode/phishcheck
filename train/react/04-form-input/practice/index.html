@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Form & Input - Practice</title>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #61dafb;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .error { color: #f44336; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>04. Form & Input - 실습</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // TODO: 이메일 검사 폼 만들기
+    function EmailCheckForm() {
+      // TODO: form 상태 만들기 (email, body)
+      const [form, setForm] = useState({
+        email: ___,
+        body: ___
+      });
+
+      // TODO: handleChange 함수 작성
+      const handleChange = (e) => {
+        setForm({
+          ...__,  // TODO: form
+          [e.target.___]: e.target.___  // TODO: name, value
+        });
+      };
+
+      // TODO: handleSubmit 함수 작성
+      const handleSubmit = (e) => {
+        ___.___();  // TODO: e.preventDefault()
+
+        // TODO: 유효성 검사
+        if (!form.___) {  // TODO: email
+          alert('이메일을 입력하세요');
+          return;
+        }
+
+        if (!form.___.includes(___)) {  // TODO: email, '@'
+          alert('올바른 이메일 형식이 아닙니다');
+          return;
+        }
+
+        if (!form.___) {  // TODO: body
+          alert('본문을 입력하세요');
+          return;
+        }
+
+        alert(`검사 요청!\n이메일: ${form.___}\n본문 길이: ${form.___.length}자`);
+      };
+
+      return (
+        <div className="card">
+          <h2>이메일 피싱 검사</h2>
+          <form onSubmit={___}>  {/* TODO: handleSubmit */}
+            <label>발신자 이메일:</label>
+            {/* TODO: input 완성 (name, value, onChange) */}
+            <input
+              name="___"  {/* TODO: email */}
+              value={form.___}  {/* TODO: email */}
+              onChange={___}  {/* TODO: handleChange */}
+              placeholder="sender@example.com"
+            />
+
+            <label>이메일 본문:</label>
+            {/* TODO: textarea 완성 (name, value, onChange) */}
+            <textarea
+              name="___"  {/* TODO: body */}
+              value={form.___}  {/* TODO: body */}
+              onChange={___}  {/* TODO: handleChange */}
+              rows="5"
+              placeholder="검사할 이메일 내용"
+            />
+
+            <p>본문 길이: {form.___.length}자</p>  {/* TODO: body */}
+
+            <button type="submit">검사하기</button>
+          </form>
+        </div>
+      );
+    }
+
+    function App() {
+      return (
+        <div>
+          <EmailCheckForm />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

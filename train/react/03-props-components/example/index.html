@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03. Props & Components - Example</title>
+
+  <!-- React CDN -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .user-card {
+      background-color: #f9f9f9;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border-left: 4px solid #61dafb;
+    }
+    button {
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>03. Props & Components - 다양한 예제</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // ============================================
+    // 1. 기본 Props 전달
+    // ============================================
+    function Greeting(props) {
+      return (
+        <div className="card">
+          <h2>안녕하세요, {props.name}님!</h2>
+          <p>나이: {props.age}세</p>
+          <p>직업: {props.job}</p>
+        </div>
+      );
+    }
+
+    function Example1() {
+      return (
+        <div>
+          <h2>1️⃣ 기본 Props 전달</h2>
+          <Greeting name="홍길동" age={25} job="개발자" />
+          <Greeting name="김철수" age={30} job="디자이너" />
+        </div>
+      );
+    }
+
+    // ============================================
+    // 2. 구조 분해 할당으로 Props 받기
+    // ============================================
+    function UserCard({ name, email, role }) {
+      return (
+        <div className="user-card">
+          <h3>{name}</h3>
+          <p>📧 {email}</p>
+          <p>💼 {role}</p>
+        </div>
+      );
+    }
+
+    function Example2() {
+      return (
+        <div className="card">
+          <h2>2️⃣ 구조 분해 할당</h2>
+          <UserCard name="홍길동" email="hong@example.com" role="Frontend" />
+          <UserCard name="김철수" email="kim@example.com" role="Backend" />
+        </div>
+      );
+    }
+
+    // ============================================
+    // 3. 재사용 가능한 버튼 컴포넌트
+    // ============================================
+    function Button({ text, color, onClick }) {
+      return (
+        <button
+          style={{ backgroundColor: color }}
+          onClick={onClick}
+        >
+          {text}
+        </button>
+      );
+    }
+
+    function Example3() {
+      const handleClick = (message) => {
+        alert(message);
+      };
+
+      return (
+        <div className="card">
+          <h2>3️⃣ 재사용 가능한 버튼</h2>
+          <Button text="확인" color="#4CAF50" onClick={() => handleClick('확인!')} />
+          <Button text="취소" color="#f44336" onClick={() => handleClick('취소!')} />
+          <Button text="저장" color="#2196F3" onClick={() => handleClick('저장!')} />
+        </div>
+      );
+    }
+
+    // ============================================
+    // 4. Children Props
+    // ============================================
+    function Card({ title, children }) {
+      return (
+        <div className="card">
+          <h3>{title}</h3>
+          <div>{children}</div>
+        </div>
+      );
+    }
+
+    function Example4() {
+      return (
+        <div>
+          <h2>4️⃣ Children Props</h2>
+          <Card title="카드 1">
+            <p>이것은 카드 내용입니다.</p>
+            <button>버튼</button>
+          </Card>
+          <Card title="카드 2">
+            <ul>
+              <li>항목 1</li>
+              <li>항목 2</li>
+            </ul>
+          </Card>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 5. 객체를 Props로 전달
+    // ============================================
+    function ProductCard({ product }) {
+      return (
+        <div className="user-card">
+          <h3>{product.name}</h3>
+          <p>가격: {product.price.toLocaleString()}원</p>
+          <p>재고: {product.stock}개</p>
+          <p style={{ color: product.stock > 0 ? 'green' : 'red' }}>
+            {product.stock > 0 ? '✅ 구매 가능' : '❌ 품절'}
+          </p>
+        </div>
+      );
+    }
+
+    function Example5() {
+      const products = [
+        { id: 1, name: '노트북', price: 1200000, stock: 5 },
+        { id: 2, name: '마우스', price: 30000, stock: 0 },
+        { id: 3, name: '키보드', price: 80000, stock: 10 }
+      ];
+
+      return (
+        <div className="card">
+          <h2>5️⃣ 객체 Props + 리스트 렌더링</h2>
+          {products.map(product => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      );
+    }
+
+    // ============================================
+    // 6. 기본값(Default Props)
+    // ============================================
+    function Badge({ text, color = '#61dafb' }) {
+      return (
+        <span style={{
+          backgroundColor: color,
+          color: 'white',
+          padding: '5px 10px',
+          borderRadius: '5px',
+          margin: '5px'
+        }}>
+          {text}
+        </span>
+      );
+    }
+
+    function Example6() {
+      return (
+        <div className="card">
+          <h2>6️⃣ 기본값 Props</h2>
+          <Badge text="기본 색상" />
+          <Badge text="빨강" color="#f44336" />
+          <Badge text="초록" color="#4CAF50" />
+        </div>
+      );
+    }
+
+    // ============================================
+    // 7. 부모-자식 상태 공유
+    // ============================================
+    const { useState } = React;
+
+    function Counter({ count, onIncrement, onDecrement }) {
+      return (
+        <div>
+          <h3>카운터: {count}</h3>
+          <button style={{backgroundColor: '#4CAF50'}} onClick={onIncrement}>+</button>
+          <button style={{backgroundColor: '#f44336'}} onClick={onDecrement}>-</button>
+        </div>
+      );
+    }
+
+    function Example7() {
+      const [count, setCount] = useState(0);
+
+      return (
+        <div className="card">
+          <h2>7️⃣ 상태를 Props로 전달</h2>
+          <p>부모의 상태: {count}</p>
+          <Counter
+            count={count}
+            onIncrement={() => setCount(count + 1)}
+            onDecrement={() => setCount(count - 1)}
+          />
+        </div>
+      );
+    }
+
+    // ============================================
+    // 메인 App 컴포넌트
+    // ============================================
+    function App() {
+      return (
+        <div>
+          <Example1 />
+          <Example2 />
+          <Example3 />
+          <Example4 />
+          <Example5 />
+          <Example6 />
+          <Example7 />
+
+          <div className="card" style={{backgroundColor: '#f0f0f0'}}>
+            <h3>💡 학습 포인트</h3>
+            <ul>
+              <li>Props는 부모 → 자식 단방향 데이터 흐름</li>
+              <li>Props는 읽기 전용 (불변)</li>
+              <li>구조 분해 할당으로 깔끔하게 받기</li>
+              <li>컴포넌트 재사용으로 코드 중복 제거</li>
+              <li>children으로 유연한 컴포넌트 설계</li>
+            </ul>
+          </div>
+        </div>
+      );
+    }
+
+    // React 렌더링
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

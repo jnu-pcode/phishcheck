@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>07. PhishCheck UI</title>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { font-family: Arial; max-width: 900px; margin: 30px auto; padding: 20px; background-color: #f5f5f5; }
+    .container { background-color: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    h1 { color: #61dafb; text-align: center; }
+    input, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-size: 14px; }
+    button { background-color: #61dafb; border: none; color: white; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; }
+    button:disabled { background-color: #ccc; cursor: not-allowed; }
+    .result { margin-top: 30px; padding: 20px; background-color: #f9f9f9; border-radius: 8px; }
+    .score { font-size: 56px; font-weight: bold; text-align: center; margin: 20px 0; }
+    .badge { padding: 8px 20px; border-radius: 20px; color: white; display: inline-block; font-weight: bold; }
+    .rule { background-color: white; padding: 15px; margin: 10px 0; border-radius: 5px; border-left: 4px solid #61dafb; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [form, setForm] = useState({ email: '', body: '' });
+      const [result, setResult] = useState(null);
+      const [loading, setLoading] = useState(false);
+
+      const handleChange = (e) => {
+        setForm({ ...form, [e.target.name]: e.target.value });
+      };
+
+      const handleSubmit = async (e) => {
+        e.preventDefault();
+        setLoading(true);
+
+        // 실제 API 대신 Mock 데이터
+        setTimeout(() => {
+          const mockResult = {
+            score: 75,
+            riskLevel: '위험',
+            matched_rules: [
+              { rule_id: 'SHORT_URL', message: '단축 URL 사용', weight: 15 },
+              { rule_id: 'URGENT', message: '긴급 키워드 발견', weight: 12 },
+              { rule_id: 'SUSPICIOUS_TLD', message: '의심스러운 도메인', weight: 20 }
+            ]
+          };
+          setResult(mockResult);
+          setLoading(false);
+        }, 1500);
+      };
+
+      const getRiskColor = (level) => {
+        if (level === '위험') return '#f44336';
+        if (level === '주의') return '#FF9800';
+        return '#4CAF50';
+      };
+
+      return (
+        <div className="container">
+          <h1>🛡️ PhishCheck - 피싱 메일 탐지</h1>
+
+          <form onSubmit={handleSubmit}>
+            <label><strong>발신자 이메일:</strong></label>
+            <input
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="sender@example.com"
+              required
+            />
+
+            <label><strong>이메일 본문:</strong></label>
+            <textarea
+              name="body"
+              value={form.body}
+              onChange={handleChange}
+              rows="6"
+              placeholder="검사할 이메일 내용을 입력하세요..."
+              required
+            />
+
+            <button type="submit" disabled={loading}>
+              {loading ? '🔄 검사 중...' : '🔍 피싱 검사 시작'}
+            </button>
+          </form>
+
+          {result && (
+            <div className="result">
+              <h2>📊 검사 결과</h2>
+              <div className="score" style={{color: getRiskColor(result.riskLevel)}}>
+                {result.score}점
+              </div>
+              <p style={{textAlign: 'center', fontSize: '18px'}}>
+                위험도:{' '}
+                <span className="badge" style={{backgroundColor: getRiskColor(result.riskLevel)}}>
+                  {result.riskLevel}
+                </span>
+              </p>
+
+              <h3>🚨 감지된 규칙 ({result.matched_rules.length}개)</h3>
+              {result.matched_rules.map(rule => (
+                <div key={rule.rule_id} className="rule">
+                  <strong>{rule.message}</strong>
+                  <span style={{float: 'right', color: '#61dafb'}}>+{rule.weight}점</span>
+                </div>
+              ))}
+
+              <button onClick={() => { setResult(null); setForm({ email: '', body: '' }); }}>
+                🔄 새로운 검사
+              </button>
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Form & Input - Example</title>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .card {
+      border: 2px solid #61dafb;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+    button {
+      background-color: #61dafb;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .error { color: #f44336; font-size: 14px; }
+    .success { background-color: #e8f5e9; padding: 15px; border-radius: 5px; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>04. Form & Input - 다양한 예제</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    // ============================================
+    // 1. 기본 입력 폼
+    // ============================================
+    function BasicForm() {
+      const [email, setEmail] = useState('');
+      const [submitted, setSubmitted] = useState(false);
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        setSubmitted(true);
+        setTimeout(() => setSubmitted(false), 2000);
+      };
+
+      return (
+        <div className="card">
+          <h2>1️⃣ 기본 입력 폼</h2>
+          <form onSubmit={handleSubmit}>
+            <label>이메일:</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="email@example.com"
+            />
+            <button type="submit">제출</button>
+          </form>
+          {submitted && <div className="success">✅ 제출되었습니다: {email}</div>}
+        </div>
+      );
+    }
+
+    // ============================================
+    // 2. 여러 필드 관리 (객체 상태)
+    // ============================================
+    function MultiFieldForm() {
+      const [form, setForm] = useState({
+        sender: '',
+        subject: '',
+        body: ''
+      });
+
+      const handleChange = (e) => {
+        setForm({
+          ...form,
+          [e.target.name]: e.target.value
+        });
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        alert(`보낸 사람: ${form.sender}\n제목: ${form.subject}\n내용: ${form.body}`);
+      };
+
+      return (
+        <div className="card">
+          <h2>2️⃣ 여러 필드 관리</h2>
+          <form onSubmit={handleSubmit}>
+            <label>보낸 사람:</label>
+            <input
+              name="sender"
+              value={form.sender}
+              onChange={handleChange}
+              placeholder="sender@example.com"
+            />
+
+            <label>제목:</label>
+            <input
+              name="subject"
+              value={form.subject}
+              onChange={handleChange}
+              placeholder="이메일 제목"
+            />
+
+            <label>본문:</label>
+            <textarea
+              name="body"
+              value={form.body}
+              onChange={handleChange}
+              rows="4"
+              placeholder="이메일 본문"
+            />
+
+            <button type="submit">제출</button>
+          </form>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 3. 유효성 검사
+    // ============================================
+    function ValidationForm() {
+      const [email, setEmail] = useState('');
+      const [error, setError] = useState('');
+
+      const handleChange = (e) => {
+        const value = e.target.value;
+        setEmail(value);
+
+        if (!value) {
+          setError('이메일을 입력하세요');
+        } else if (!value.includes('@')) {
+          setError('올바른 이메일 형식이 아닙니다');
+        } else {
+          setError('');
+        }
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (!error && email) {
+          alert('✅ 유효한 이메일입니다!');
+        }
+      };
+
+      return (
+        <div className="card">
+          <h2>3️⃣ 실시간 유효성 검사</h2>
+          <form onSubmit={handleSubmit}>
+            <label>이메일:</label>
+            <input
+              type="text"
+              value={email}
+              onChange={handleChange}
+              placeholder="email@example.com"
+            />
+            {error && <div className="error">{error}</div>}
+            <button type="submit" disabled={!!error}>제출</button>
+          </form>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 4. 다양한 입력 타입
+    // ============================================
+    function VariousInputs() {
+      const [form, setForm] = useState({
+        text: '',
+        checked: false,
+        radio: '',
+        select: ''
+      });
+
+      const handleChange = (e) => {
+        const { name, value, type, checked } = e.target;
+        setForm({
+          ...form,
+          [name]: type === 'checkbox' ? checked : value
+        });
+      };
+
+      return (
+        <div className="card">
+          <h2>4️⃣ 다양한 입력 타입</h2>
+
+          <label>텍스트:</label>
+          <input
+            name="text"
+            value={form.text}
+            onChange={handleChange}
+          />
+
+          <label>
+            <input
+              type="checkbox"
+              name="checked"
+              checked={form.checked}
+              onChange={handleChange}
+            />
+            동의합니다
+          </label>
+          <br /><br />
+
+          <label>위험도:</label><br />
+          <label>
+            <input type="radio" name="radio" value="낮음" onChange={handleChange} />
+            낮음
+          </label>
+          <label style={{marginLeft: '10px'}}>
+            <input type="radio" name="radio" value="주의" onChange={handleChange} />
+            주의
+          </label>
+          <label style={{marginLeft: '10px'}}>
+            <input type="radio" name="radio" value="위험" onChange={handleChange} />
+            위험
+          </label>
+          <br /><br />
+
+          <label>카테고리:</label>
+          <select name="select" value={form.select} onChange={handleChange}>
+            <option value="">선택하세요</option>
+            <option value="phishing">피싱</option>
+            <option value="spam">스팸</option>
+            <option value="normal">정상</option>
+          </select>
+
+          <div style={{backgroundColor: '#f0f0f0', padding: '10px', borderRadius: '5px', marginTop: '10px'}}>
+            <strong>현재 값:</strong>
+            <pre>{JSON.stringify(form, null, 2)}</pre>
+          </div>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 5. 피싱 검사 폼 (종합)
+    // ============================================
+    function PhishingCheckForm() {
+      const [form, setForm] = useState({
+        email: '',
+        body: '',
+        url: ''
+      });
+      const [errors, setErrors] = useState({});
+
+      const handleChange = (e) => {
+        setForm({
+          ...form,
+          [e.target.name]: e.target.value
+        });
+      };
+
+      const validate = () => {
+        const newErrors = {};
+        if (!form.email) newErrors.email = '이메일 필수';
+        if (!form.body) newErrors.body = '본문 필수';
+        if (form.body.length < 10) newErrors.body = '본문은 10자 이상';
+        return newErrors;
+      };
+
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        const validationErrors = validate();
+
+        if (Object.keys(validationErrors).length > 0) {
+          setErrors(validationErrors);
+          return;
+        }
+
+        setErrors({});
+        alert('검사 요청이 제출되었습니다!');
+      };
+
+      return (
+        <div className="card">
+          <h2>5️⃣ 피싱 검사 폼 (종합)</h2>
+          <form onSubmit={handleSubmit}>
+            <label>발신자 이메일:</label>
+            <input
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="sender@example.com"
+            />
+            {errors.email && <div className="error">{errors.email}</div>}
+
+            <label>이메일 본문:</label>
+            <textarea
+              name="body"
+              value={form.body}
+              onChange={handleChange}
+              rows="4"
+              placeholder="이메일 내용을 입력하세요"
+            />
+            {errors.body && <div className="error">{errors.body}</div>}
+
+            <label>의심 URL (선택):</label>
+            <input
+              name="url"
+              value={form.url}
+              onChange={handleChange}
+              placeholder="http://example.com"
+            />
+
+            <button type="submit">검사하기</button>
+            <button type="button" onClick={() => setForm({email: '', body: '', url: ''})}>
+              초기화
+            </button>
+          </form>
+        </div>
+      );
+    }
+
+    // ============================================
+    // 메인 App
+    // ============================================
+    function App() {
+      return (
+        <div>
+          <BasicForm />
+          <MultiFieldForm />
+          <ValidationForm />
+          <VariousInputs />
+          <PhishingCheckForm />
+
+          <div className="card" style={{backgroundColor: '#f0f0f0'}}>
+            <h3>💡 학습 포인트</h3>
+            <ul>
+              <li>제어 컴포넌트: value와 onChange를 함께 사용</li>
+              <li>e.preventDefault()로 폼 제출 시 새로고침 방지</li>
+              <li>객체 상태로 여러 필드 효율적 관리</li>
+              <li>실시간 또는 제출 시 유효성 검사</li>
+              <li>다양한 입력 타입 (text, checkbox, radio, select)</li>
+            </ul>
+          </div>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

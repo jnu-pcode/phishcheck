@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06. Result Display - Practice</title>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .result {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .score {
+      font-size: 48px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+    }
+    .badge {
+      padding: 10px 20px;
+      border-radius: 5px;
+      color: white;
+      display: inline-block;
+      font-weight: bold;
+    }
+    .rule-item {
+      padding: 10px;
+      background-color: #f9f9f9;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>06. Result Display - 실습</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // TODO 1: RiskBadge 컴포넌트 완성
+    function RiskBadge({ level }) {
+      // TODO: 위험도에 따라 색상 정의
+      const colors = {
+        '낮음': ___,    // TODO: '#4CAF50'
+        '주의': ___,    // TODO: '#FF9800'
+        '위험': ___     // TODO: '#f44336'
+      };
+
+      return (
+        <span className="badge" style={{backgroundColor: ___[___]}}>
+          {/* TODO: level 표시 */}
+          {___}
+        </span>
+      );
+    }
+
+    // TODO 2: RuleItem 컴포넌트 완성
+    function RuleItem({ rule }) {
+      return (
+        <div className="rule-item">
+          {/* TODO: rule.message 표시 */}
+          <strong>{___.___}</strong>
+          {/* TODO: rule.weight 표시 */}
+          <span style={{float: 'right', color: '#61dafb'}}>
+            +{___.___}점
+          </span>
+        </div>
+      );
+    }
+
+    // TODO 3: ResultDisplay 컴포넌트 완성
+    function ResultDisplay() {
+      const mockResult = {
+        score: 65,
+        riskLevel: '주의',
+        matched_rules: [
+          { rule_id: 'URGENT', message: '긴급 키워드 발견', weight: 12 },
+          { rule_id: 'ACTION', message: '행동 유도 키워드', weight: 10 }
+        ]
+      };
+
+      // TODO: 점수에 따라 색상 결정 함수
+      const getScoreColor = (score) => {
+        if (score >= 70) return ___;    // TODO: '#f44336'
+        if (score >= 40) return ___;    // TODO: '#FF9800'
+        return ___;                     // TODO: '#4CAF50'
+      };
+
+      return (
+        <div className="result">
+          <h2>검사 결과</h2>
+
+          {/* TODO: 점수 표시 (동적 색상 적용) */}
+          <div className="score" style={{color: ___(mockResult.___)}}>
+            {mockResult.___}점
+          </div>
+
+          {/* TODO: 위험도 배지 표시 */}
+          <p style={{textAlign: 'center'}}>
+            위험도: <___ level={mockResult.___} />
+          </p>
+
+          {/* TODO: 매칭된 규칙이 있을 때만 표시 */}
+          {mockResult.matched_rules.___ > 0 && (
+            <div>
+              <h3>감지된 규칙 ({mockResult.matched_rules.___}개)</h3>
+              {/* TODO: map으로 RuleItem 렌더링 */}
+              {mockResult.matched_rules.___((rule) => (
+                <___ key={rule.___} rule={___} />
+              ))}
+            </div>
+          )}
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<ResultDisplay />);
+  </script>
+</body>
+</html>
