@@ -1,0 +1,50 @@
+[
+  {
+    "rule_id": "SHORT_URL",
+    "type": "url",
+    "pattern": "(bit\\.ly|t\\.co|tinyurl\\.com)",
+    "weight": 15,
+    "message": "단축 URL 사용",
+    "enabled": true
+  },
+  {
+    "rule_id": "SUSPICIOUS_TLD",
+    "type": "domain",
+    "pattern": "\\.(top|xyz|icu|click|loan)$",
+    "weight": 20,
+    "message": "의심스러운 최상위 도메인",
+    "enabled": true
+  },
+  {
+    "rule_id": "URGENT_KEYWORD",
+    "type": "keyword",
+    "keywords": ["긴급", "즉시", "계정 정지", "확인 필요"],
+    "weight": 12,
+    "message": "긴박 키워드 발견",
+    "enabled": true
+  },
+  {
+    "rule_id": "ACTION_KEYWORD",
+    "type": "keyword",
+    "keywords": ["클릭", "확인하세요", "접속하세요", "다운로드"],
+    "weight": 10,
+    "message": "행동 유도 키워드",
+    "enabled": true
+  },
+  {
+    "rule_id": "MONEY_KEYWORD",
+    "type": "keyword",
+    "keywords": ["당첨", "상금", "환급", "지급"],
+    "weight": 15,
+    "message": "금전 관련 키워드",
+    "enabled": true
+  },
+  {
+    "rule_id": "PUNYCODE",
+    "type": "pattern",
+    "pattern": "xn--",
+    "weight": 25,
+    "message": "푸니코드 사용 (도메인 위장)",
+    "enabled": true
+  }
+]
