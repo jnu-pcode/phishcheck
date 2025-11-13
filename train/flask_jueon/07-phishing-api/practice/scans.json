@@ -1,0 +1,86 @@
+[
+  {
+    "scan_id": "96d8babd-5818-41c9-8481-3fe8bc89d5a8",
+    "timestamp": "2025-11-13T14:59:52.435321",
+    "email": "admin@bank.top",
+    "score": 65,
+    "risk_level": "주의",
+    "matched_rules": [
+      {
+        "rule_id": "SHORT_URL",
+        "weight": 15
+      },
+      {
+        "rule_id": "URGENT",
+        "weight": 12
+      },
+      {
+        "rule_id": "SUSPICIOUS_TLD",
+        "weight": 20
+      },
+      {
+        "rule_id": "ACCOUNT_WARNING",
+        "weight": 18
+      }
+    ],
+    "extracted": {
+      "urls": [
+        "http://bit.ly/urgent"
+      ],
+      "emails": [
+        "admin@bank.top"
+      ]
+    }
+  },
+  {
+    "scan_id": "6df46d2a-b752-4a7d-ad00-629243db6a1e",
+    "timestamp": "2025-11-13T15:03:12.132566",
+    "email": "normal@company.com",
+    "score": 0,
+    "risk_level": "낮음",
+    "matched_rules": [],
+    "extracted": {
+      "urls": [],
+      "emails": [
+        "normal@company.com"
+      ]
+    }
+  },
+  {
+    "scan_id": "8ec359be-7991-41ef-b390-7915c826df23",
+    "timestamp": "2025-11-13T15:03:22.150602",
+    "email": "prize@winner.xyz",
+    "score": 72,
+    "risk_level": "위험",
+    "matched_rules": [
+      {
+        "rule_id": "SHORT_URL",
+        "weight": 15
+      },
+      {
+        "rule_id": "URGENT",
+        "weight": 12
+      },
+      {
+        "rule_id": "SUSPICIOUS_TLD",
+        "weight": 20
+      },
+      {
+        "rule_id": "CLICK_BAIT",
+        "weight": 10
+      },
+      {
+        "rule_id": "PRIZE",
+        "weight": 15
+      }
+    ],
+    "extracted": {
+      "urls": [
+        "http://t.co/fake123"
+      ],
+      "emails": [
+        "prize@winner.xyz"
+      ]
+    }
+  }
+]

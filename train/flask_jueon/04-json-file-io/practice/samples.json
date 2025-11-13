@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "email": "phishing@suspicious.com",
+    "body": "긴급! 계정이 정지됩니다. 즉시 확인하세요.",
+    "label": "phishing",
+    "created_at": "2025-11-01T10:00:00"
+  },
+  {
+    "id": 2,
+    "email": "normal@company.com",
+    "body": "안녕하세요. 회의 일정을 공유드립니다.",
+    "label": "normal",
+    "created_at": "2025-11-02T14:30:00"
+  },
+  {
+    "id": 3,
+    "email": "spam@bad.top",
+    "body": "클릭하세요! 당첨되셨습니다.",
+    "label": "phishing",
+    "created_at": "2025-11-03T09:15:00"
+  },
+  {
+    "id": 4,
+    "email": "test@example.com",
+    "body": "긴급",
+    "label": "phishing",
+    "created_at": "2025-11-13T14:28:17.992479"
+  }
+]
